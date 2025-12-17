@@ -10,9 +10,9 @@ export async function createPostAction(formData: FormData) {
   const authorRaw = formData.get("author");
   const author = authorRaw == null ? null : String(authorRaw);
 
-  const post = await createPost({ title, body, author });
   revalidatePath("/");
-  redirect(`/posts/${post.id}`);
+  await createPost({ title, body, author });
+  redirect("/");
 }
 
 export async function deletePostAction(formData: FormData) {
